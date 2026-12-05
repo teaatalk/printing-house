@@ -1,0 +1,45 @@
+<div>
+  <h2>Zahtjevi na čekanju</h2>
+
+  @if(pendingUsers.length > 0) {
+    <table style="width: 100%; border-collapse: collapse; text-align: center;">
+      <tr style="background-color: #eee;">
+        <th style="padding: 8px; border: 1px solid #ddd;">Tip korisnika</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Korisnicko ime</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Profilna slika</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Ime</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Prezime</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Kontakt telefon</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Email</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Naziv institucije</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Adresa</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Matični broj</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">PIB</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Akcija</th>
+      </tr>
+      @for(u of pendingUsers; track u.username) {
+        <tr>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{u.type}}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{u.username}}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">
+            <img [src]="'http://localhost:4000/uploads/profile_pictures/' + u.profilepicture" width="50" height="50">
+          </td>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{u.firstname}}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{u.lastname}}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{u.phonenumber}}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{u.email}}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{u.institutionname}}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{u.address}}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{u.institutionId}}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{u.taxId}}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">
+            <button (click)="approve(u.username)">Prihvati</button>
+            <button (click)="reject(u.username)">Odbij</button>
+          </td>
+        </tr>
+      }
+    </table>
+  } @else {
+    <p>Nema zahtjeva za registraciju.</p>
+  }
+</div>

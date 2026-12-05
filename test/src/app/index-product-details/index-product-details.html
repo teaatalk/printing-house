@@ -1,0 +1,38 @@
+<div>
+    <div>
+        <a routerLink="/">Početna</a> |
+        <a routerLink="/login">Prijavi se</a> |
+        <a routerLink="/register">Registruj se</a>
+    </div>
+  
+  @if(product){
+    <div>
+      <h1>Detalji proizvoda</h1>
+      
+      <p><strong>Naziv proizvoda:</strong> {{ product.name }}</p>
+      <p><strong>Štamparija:</strong> {{ printer.institutionname }}</p>
+      <p><strong>Grad:</strong> {{ address }}</p>
+      
+      <p>
+        <strong>Ocjene:</strong> 
+        {{ product.likesCount }} ⬆ (Sviđanja) / {{ product.dislikesCount }} ⬇ (Nesviđanja)
+      </p>
+
+      <h3>Galerija slika</h3>
+      <div>
+        @if(product.pictureURL){
+          <img 
+            [src]="'http://localhost:4000/uploads/product_pictures/' + product.pictureURL" 
+            alt="Glavna slika proizvoda" 
+            width="300" 
+            style="border: 1px solid #ccc; border-radius: 8px; padding: 5px;"
+          >
+        } @else {
+          <p>Nema dostupne slike za ovaj proizvod.</p>
+        }
+      </div>
+    </div>
+  } @else {
+    <p>Učitavanje detalja o proizvodu...</p>
+  }
+</div>

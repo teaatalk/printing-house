@@ -1,0 +1,116 @@
+<div>
+  <div>
+    <a routerLink="/client/search"> Nazad na pretragu</a>
+  </div>
+
+  @if(product && product._id) {
+    <div>
+      <h2>Detalji proizvoda</h2>
+      <p><strong>Naziv proizvoda:</strong> {{ product.name }}</p>
+      <p><strong>Opis proizvoda:</strong> {{ product.description }}</p>
+      <p><strong>Osnovna cijena po komadu:</strong> {{ product.unitPrice }} RSD</p>
+      <p><strong>Štamparija:</strong> {{ printer.institutionname }}</p>
+      <p><strong>Grad:</strong> {{ address }}</p>
+
+      <p style="font-size: 18px; margin-top: 15px; padding: 10px; background-color: #f1f1f1; border-radius: 8px; display: inline-block;">
+        <strong>Ojcene</strong> 
+        <span style="color: green; margin-left: 10px;">⬆ Sviđa mi se ({{ product.likesCount || 0 }})</span> | 
+        <span style="color: red;">⬇ Ne sviđa mi se ({{ product.dislikesCount || 0 }})</span>
+      </p>
+
+      <div style="margin-top: 15px; max-width: 600px;">
+        <h4>Poslednjih 5 komentara</h4>
+        @if(recentComments.length === 0) {
+          <p>Još uvek nema komentara.</p>
+        } @else {
+          @for(comment of recentComments; track comment.createdAt) {
+            <div [style.border-left]="comment.username === username ? '4px solid orange' : '4px solid #ccc'"
+                 style="padding: 10px; margin-bottom: 8px; background-color: #f9f9f9; border-radius: 0 4px 4px 0;">
+              <strong>{{ comment.username }}</strong>
+              <span style="color: #888; font-size: 12px; margin-left: 5px;">— {{ comment.createdAt | date:'short' }}</span>
+              <p style="margin: 6px 0 0 0;">{{ comment.text }}</p>
+            </div>
+          }
+        }
+      </div>
+
+      <h3 style="margin-top: 20px;">Slika proizvoda</h3>
+      <div>
+        @if(product.pictureURL){
+          <img
+            [src]="'http://localhost:4000/uploads/product_pictures/' + product.pictureURL"
+            alt="Glavna slika proizvoda"
+            width="300"
+            style="border: 1px solid #ccc; border-radius: 8px; padding: 5px;"
+          >
+        } @else {
+          <p>Nema dostupne slike za ovaj proizvod.</p>
+        }
+      </div>
+
+      <hr style="margin: 20px 0;">
+
+      <h2>Opcije narudžbine</h2>
+      <div style="margin-bottom: 15px;">
+        <label for="colorSelect"><strong>Izaberite boju: </strong></label>
+        <select id="colorSelect" [(ngModel)]="selectedColor" style="padding: 5px; margin-left: 10px;">
+          @if(availableColors.length > 0) {
+            @for(c of availableColors; track c) {
+              <option [value]="c">{{ c }}</option>
+            }
+          } @else {
+            <option value="Bijela">Bijela</option>
+          }
+        </select>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <h3>Dostupne vrste štampe:</h3>
+        @if(product.printServices && product.printServices.length > 0) {
+          <table border="1" style="border-collapse: collapse; width: 100%; font-family: inherit;">
+            <thead>
+              <tr style="background-color: #f2f2f2;">
+                <th style="padding: 8px;">Izbor</th>
+                <th style="padding: 8px;">Vrsta štampe</th>
+                <th style="padding: 8px;">Maksimalne dimenzije štampe</th>
+                <th style="padding: 8px;">Dodatna cijena po komadu</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for(pt of product.printServices; track pt._id) {
+                <tr>
+                  <td style="padding: 8px; text-align: center;">
+                    <input
+                      type="radio"
+                      name="printTypeGroup"
+                      [value]="pt"
+                      [(ngModel)]="selectedPrintType"
+                    >
+                  </td>
+                  <td style="padding: 8px;">{{ pt.printType }}</td>
+                  <td style="padding: 8px;">{{ pt.maxWidthMm}} x {{pt.maxHeightMm}}</td>
+                  <td style="padding: 8px;">{{ pt.additionalUnitPrice}} RSD</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p>Za ovaj proizvod trenutno nisu definisane posebne vrste štampe.</p>
+        }
+      </div>
+
+      <div style="margin-top: 25px;">
+        <button
+          (click)="next()"
+          [disabled]="product.printServices && product.printServices.length > 0 && !selectedPrintType"
+          style="padding: 10px 20px; cursor: pointer;"
+        >
+          Dalje
+        </button>
+      </div>
+
+    </div>
+  } @else {
+    <p>Učitavanje detalja...</p>
+  }
+</div>

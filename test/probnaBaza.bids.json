@@ -1,0 +1,138 @@
+[{
+  "_id": {
+    "$oid": "6ab476b5b491d245f44756ac"
+  },
+  "procurementId": {
+    "$oid": "6ab3c7491274bf648f444a22"
+  },
+  "printerUsername": "stamparija_print",
+  "printerName": "Print Centar DOO",
+  "items": [
+    {
+      "productName": "Pamucna Polo Majica",
+      "matchedProductId": "6a9ea854d7f4f8dd9f4cf8c1",
+      "unitPrice": 1200,
+      "availableQuantity": 150
+    }
+  ],
+  "totalAmount": 4800,
+  "submittedAt": {
+    "$date": "2026-09-24T01:02:45.615Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6ab47a23b491d245f44756dc"
+  },
+  "procurementId": {
+    "$oid": "6ab3c7491274bf648f444a22"
+  },
+  "printerUsername": "grafika_plus",
+  "printerName": "Grafika Plus Stamparija",
+  "items": [
+    {
+      "productName": "Pamucna Polo Majica",
+      "matchedProductId": "6ab3c5551274bf648f4449f2",
+      "unitPrice": 950,
+      "availableQuantity": 13
+    }
+  ],
+  "totalAmount": 3800,
+  "submittedAt": {
+    "$date": "2026-09-24T01:17:23.409Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6ab47dc66c8574d30dd1f294"
+  },
+  "procurementId": {
+    "$oid": "6ab47d946c8574d30dd1f27e"
+  },
+  "printerUsername": "grafika_plus",
+  "printerName": "Grafika Plus Stamparija",
+  "items": [
+    {
+      "productName": "Pamucna Polo Majica",
+      "matchedProductId": "6ab3c5551274bf648f4449f2",
+      "unitPrice": 600,
+      "availableQuantity": 13
+    }
+  ],
+  "totalAmount": 3000,
+  "submittedAt": {
+    "$date": "2026-09-24T01:32:54.107Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6ab47de16c8574d30dd1f2aa"
+  },
+  "procurementId": {
+    "$oid": "6ab47d946c8574d30dd1f27e"
+  },
+  "printerUsername": "stamparija_print",
+  "printerName": "Print Centar DOO",
+  "items": [
+    {
+      "productName": "Pamucna Polo Majica",
+      "matchedProductId": "6a9ea854d7f4f8dd9f4cf8c1",
+      "unitPrice": 1200,
+      "availableQuantity": 150
+    }
+  ],
+  "totalAmount": 6000,
+  "submittedAt": {
+    "$date": "2026-09-24T01:33:21.320Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6ab488841fa559f598ee1d14"
+  },
+  "procurementId": {
+    "$oid": "6ab4885c1fa559f598ee1cff"
+  },
+  "printerUsername": "grafika_plus",
+  "printerName": "Grafika Plus Stamparija",
+  "items": [
+    {
+      "productName": "Pamucna Polo Majica",
+      "matchedProductId": "6ab3c5551274bf648f4449f2",
+      "unitPrice": 700,
+      "availableQuantity": 13
+    }
+  ],
+  "totalAmount": 1400,
+  "submittedAt": {
+    "$date": "2026-09-24T02:18:44.636Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6ab488a31fa559f598ee1d2a"
+  },
+  "procurementId": {
+    "$oid": "6ab4885c1fa559f598ee1cff"
+  },
+  "printerUsername": "stamparija_print",
+  "printerName": "Print Centar DOO",
+  "items": [
+    {
+      "productName": "Pamucna Polo Majica",
+      "matchedProductId": "6a9ea854d7f4f8dd9f4cf8c1",
+      "unitPrice": 1200,
+      "availableQuantity": 150
+    }
+  ],
+  "totalAmount": 2400,
+  "submittedAt": {
+    "$date": "2026-09-24T02:19:15.989Z"
+  },
+  "__v": 0
+}]

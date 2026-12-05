@@ -1,0 +1,73 @@
+/*
+
+.admin-container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+// Navigacija tabova
+.tabs-header {
+  display: flex;
+  gap: 8px;
+  border-bottom: 2px solid #e2e8f0;
+  margin-bottom: 24px;
+}
+
+.tab-btn {
+  position: relative;
+  padding: 12px 24px;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px; // Poravnanje sa donjom linijom zaglavlja 
+}
+
+
+.tab-btn:hover {
+  color: #1e293b;
+  background-color: #f8fafc;
+  border-radius: 6px 6px 0 0;
+}
+
+// Aktivno stanje taba 
+.tab-btn.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+
+// Crvena značka za broj zahteva na čekanju
+.badge {
+  background-color: #ef4444;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+// Kontejner za sadržaj 
+.tab-content {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.tab-pane h2 {
+  margin-top: 0;
+  color: #0f172a;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+*/

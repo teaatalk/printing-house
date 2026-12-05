@@ -1,0 +1,48 @@
+<div>
+  <h2>Pretraga proizvoda</h2>
+  
+  <div style="margin-bottom: 20px;">
+    <input type="text" [(ngModel)]="searchName" placeholder="Naziv proizvoda">
+    
+    <select [(ngModel)]="searchCategory" style="margin-left: 10px;">
+      <option value="">Sve kategorije</option>
+      @for(cat of categories; track cat) {
+        <option [value]="cat">{{cat}}</option>
+      }
+    </select>
+    
+    <button (click)="search()" style="margin-left: 10px;">Pretraži</button>
+  </div>
+
+
+  @if(hasSearched) {
+    @if(results.length > 0) {
+      <table border="1" style="border-collapse: collapse; width: 100%; table-layout: fixed; font-family: inherit;">
+        <thead>
+          <tr style="background-color: #f2f2f2;">
+            <th (click)="sortByName()" style="cursor: pointer; padding: 8px;">
+              Naziv proizvoda {{sortAsc ? 'A-Z' : 'Z-A'}}
+            </th>
+            <th style="padding: 8px;">Kategorija</th>
+            <th style="padding: 8px;">Stamparija</th>
+            <th style="padding: 8px; width: 100px; text-align: center;">Akcija</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(p of results; track p._id) {
+            <tr>
+              <td style="padding: 8px;">{{p.name}}</td>
+              <td style="padding: 8px;">{{p.category}} / {{p.subcategory}}</td>
+              <td style="padding: 8px;">{{p.printHouseId}}</td>
+              <td style="padding: 8px; text-align: center;">
+                <button (click)="productDetails(p)">Detalji</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p>Nema rezultata za zadatu pretragu.</p>
+    }
+  }
+</div>

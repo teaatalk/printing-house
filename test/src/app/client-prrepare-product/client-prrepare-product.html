@@ -1,0 +1,47 @@
+<div>
+  <h2>Priprema proizvoda za štampu</h2>
+
+  <div style="background-color: #f9f9f9; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+    <p><strong>Proizvod:</strong> {{ preparedOrder?.product?.name }}</p>
+    <p><strong>Izabrana boja:</strong> {{ preparedOrder?.selectedColor }}</p>
+    <p><strong>Vrsta štampe:</strong> 
+       {{ preparedOrder?.selectedPrintType?.printType || 'Nema štampe' }}
+    </p>
+    <p><strong>Dostupno na stanju:</strong> {{ preparedOrder?.product?.quantity }} kom.</p>
+  </div>
+
+
+  <div style="margin-bottom: 15px;">
+    <label><strong>Tekst za štampu:</strong></label><br>
+    <textarea 
+      [(ngModel)]="printText" 
+      rows="4" 
+      style="width: 100%; max-width: 400px; padding: 5px;" 
+      placeholder="Unesite tekst koji želite da bude odštampan...">
+    </textarea>
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label><strong>Količina:</strong></label><br>
+    <input 
+      type="number" 
+      [(ngModel)]="quantity" 
+      min="1" 
+      style="padding: 5px; width: 100px;"
+    >
+  </div>
+
+  @if(errorMessage) {
+    <p font-weight: bold>{{ errorMessage }}</p>
+  }
+
+  <hr style="margin: 20px 0;">
+
+  <div>
+    <button (click)="goBack()" style="padding: 10px 15px; margin-right: 10px;">Nazad</button>
+    <button (click)="resetForm()" style="padding: 10px 20px; font-weight: bold; background-color: #e2421e; color: white; border: none; cursor: pointer; margin-right: 10px;">Poništi unijeto</button>
+    <button (click)="addToCart()" style="padding: 10px 20px; font-weight: bold; background-color: #4CAF50; color: white; border: none; cursor: pointer;">
+      Dodaj u korpu
+    </button>
+  </div>
+</div>

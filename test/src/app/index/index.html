@@ -1,0 +1,63 @@
+<div>
+<a routerLink="/login">Prijavi se</a> |
+<a routerLink="/register">Registruj se</a>
+</div>
+<div>
+  <h1>Printing House</h1>
+  <p>Trenutni broj registrovanih štamparija: {{printerCount}}</p>
+  <h2>TOP 5 najbolje ocijenjenih proizvoda</h2>
+  <div>
+    @for(p of topProducts; track p._id){
+      <div>
+        <h3>#{{ $index + 1 }}</h3>
+        @if(p.pictureURL){
+          <img [src]="'http://localhost:4000/uploads/product_pictures/' + p.pictureURL" width="120" height="120">
+        }
+        <p>{{p.name}}</p>
+        <p>{{p.likesCount}} ⬆ / {{p.dislikesCount}} ⬇ </p>
+      </div>
+    }
+  </div>
+
+  <h2>Pretraga proizvoda</h2>
+  <div>
+    <input type="text" [(ngModel)]="searchName" placeholder="Naziv proizvoda">
+    <select [(ngModel)]="searchCategory">
+      <option value="">Sve kategorije</option>
+      @for(cat of categories; track cat){
+        <option [value]="cat">{{cat}}</option>
+      }
+    </select>
+    <button (click)="search()">Pretraži</button>
+  </div>
+
+  @if(hasSearched){
+    @if(results.length > 0){
+      <table>
+        <thead>
+          <tr>
+            <th (click)="sortByName()" style="cursor: pointer;">
+              Naziv proizvoda {{sortAsc ? 'A-Z' : 'Z-A'}}
+            </th>
+            <th>Kategorija</th>
+            <th>Cena</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(p of results; track p._id){
+            <tr>
+              <td>{{p.name}}</td>
+              <td>{{p.category}} / {{p.subcategory}}</td>
+              <td>{{p.unitPrice}} din</td>
+              <td><button (click)="productDetails(p)">Detalji</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p>Nema rezultata za zadatu pretragu.</p>
+    }
+  }
+
+</div>

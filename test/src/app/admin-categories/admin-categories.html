@@ -1,0 +1,42 @@
+<div>
+  <h2>Kategorije i potkategorije</h2>
+
+  <div>
+    <input type="text" [(ngModel)]="newCategoryName" placeholder="Naziv nove kategorije">
+    <button type="button" (click)="addCategory()">Dodaj kategoriju</button>
+    @if(categoryError){<span style="color: red;">{{categoryError}}</span>}
+  </div>
+
+  <br>
+
+  @if(categories.length === 0) {
+    <p>Trenutno nema definisanih kategorija.</p>
+  } @else {
+    <table style="width: 100%; border-collapse: collapse; text-align: center;">
+      <tr style="background-color: #eee;">
+        <th style="padding: 8px; border: 1px solid #ddd;">Kategorija</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Potkategorije</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Dodaj potkategoriju</th>
+      </tr>
+      @for(cat of categories; track cat._id) {
+        <tr>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{cat.tittle}}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">
+            @if(cat.subcategory.length === 0) {
+              <span>—</span>
+            } @else {
+              @for(sub of cat.subcategory; track sub) {
+                <div>{{sub}}</div>
+              }
+            }
+          </td>
+          <td style="padding: 8px; border: 1px solid #ddd;">
+            <input type="text" [(ngModel)]="newSubcategoryNames[cat._id!]" placeholder="Nova potkategorija">
+            <button type="button" (click)="addSubcategory(cat)">Dodaj</button>
+            @if(subcategoryErrors[cat._id!]){<br><span style="color: red;">{{subcategoryErrors[cat._id!]}}</span>}
+          </td>
+        </tr>
+      }
+    </table>
+  }
+</div>

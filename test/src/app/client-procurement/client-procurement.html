@@ -1,0 +1,41 @@
+<div>
+  <h2>Javne nabavke</h2>
+
+  @if(procurements.length === 0) {
+    <p>Trenutno nemate nijedne javne nabavke.</p>
+  } @else {
+    @for(proc of procurements; track proc._id) {
+      <div style="background-color: #f9f9f9; border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+        <h3 style="margin-top: 0; color: #333;">
+          Nabavka #{{ proc._id.slice(-6).toUpperCase() }}
+          <span style="font-size: 0.8em; padding: 3px 8px; border-radius: 4px; color: white;"
+                [style.background-color]="proc.status === 'active' ? '#2196F3' : '#4CAF50'">
+            {{ proc.status === 'active' ? 'Aktivna' : 'Zatvorena' }}
+          </span>
+        </h3>
+
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px; background-color: white;">
+          <tr style="background-color: #eee;">
+            <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Naziv proizvoda</th>
+            <th style="padding: 10px; border: 1px solid #ddd; text-align: center;">Količina</th>
+          </tr>
+          @for(item of proc.items; track item.productName) {
+            <tr>
+              <td style="padding: 8px; border: 1px solid #ddd;">{{ item.productName }}</td>
+              <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">{{ item.quantity }}</td>
+            </tr>
+          }
+        </table>
+
+        @if(proc.status === 'active') {
+          <p style="color: #2196F3;">Licitacija je u toku. Rok ističe: {{ proc.expiresAt | date:'short' }}</p>
+        } @else if(proc.winnerUsername) {
+          <p style="color: #4CAF50;">Nabavka je zatvorena i faktura je formirana.</p>
+        }
+        @else{
+            <p style="color: #e74c3c;">Nabavka je zatvorena. Nijedna štamparija nije poslala validnu ponudu, faktura nije formirana.</p>
+        }
+      </div>
+    }
+  }
+</div>

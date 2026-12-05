@@ -1,0 +1,62 @@
+<div>
+  <h2>Arhiva proizvoda</h2>
+
+  @if(items.length === 0) {
+    <p>Nema isporučenih ili primljenih proizvoda.</p>
+  } @else {
+    <table style="width: 100%; border-collapse: collapse; text-align: center;">
+      <tr style="background-color: #eee;">
+        <th style="padding: 8px; border: 1px solid #ddd; cursor: pointer;" (click)="sortBy('productName')">
+          Proizvod {{ sortField === 'productName' ? (sortAsc ? '▲' : '▼') : '' }}
+        </th>
+        <th style="padding: 8px; border: 1px solid #ddd; cursor: pointer;" (click)="sortBy('quantity')">
+          Količina {{ sortField === 'quantity' ? (sortAsc ? '▲' : '▼') : '' }}
+        </th>
+        <th style="padding: 8px; border: 1px solid #ddd; cursor: pointer;" (click)="sortBy('printerName')">
+          Štamparija {{ sortField === 'printerName' ? (sortAsc ? '▲' : '▼') : '' }}
+        </th>
+        <th style="padding: 8px; border: 1px solid #ddd; cursor: pointer;" (click)="sortBy('createdAt')">
+          Datum narudžbine {{ sortField === 'createdAt' ? (sortAsc ? '▲' : '▼') : '' }}
+        </th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Status</th>
+        <th style="padding: 8px; border: 1px solid #ddd; width: 250px;">Akcija</th>
+      </tr>
+      @for(item of items; track item.orderId + item.productId) {
+        <tr>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{ item.productName }}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{ item.quantity }}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{ item.printerName }}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{ item.createdAt | date:'short' }}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">
+            <strong [style.color]="item.status === 'primljeno' ? 'green' : 'black'">{{ item.status }}</strong>
+          </td>
+          <td style="padding: 8px; border: 1px solid #ddd; vertical-align: top;">
+            
+            @if(item.status === 'isporučeno') {
+              <button type="button" (click)="markReceived(item)" style="padding: 8px; cursor: pointer; width: 100%;">
+                Označi kao primljeno
+              </button>
+            } 
+            @else if (item.status === 'primljeno') {
+              <div style="display: flex; flex-direction: column; gap: 6px; text-align: left; background-color: #f9f9f9; padding: 8px; border-radius: 4px;">
+                
+                <div style="display: flex; justify-content: space-between; gap: 4px;">
+                  <button type="button" (click)="toggleReaction(item, 'like')" style="flex: 1; cursor: pointer; padding: 4px; font-size: 12px;">⬆ Sviđa mi se</button>
+                  <button type="button" (click)="toggleReaction(item, 'dislike')" style="flex: 1; cursor: pointer; padding: 4px; font-size: 12px;">⬇ Ne sviđa mi se</button>
+                </div>
+                
+                <!-- Komentar sekcija -->
+                <textarea [(ngModel)]="item.newComment" placeholder="Vaš komentar..." rows="2" style="resize: none; width: 100%; box-sizing: border-box; padding: 4px; font-family: inherit; font-size: 12px;"></textarea>
+                <button type="button" (click)="submitComment(item)" style="cursor: pointer; padding: 5px; font-size: 12px;">Pošalji komentar</button>
+              </div>
+            }
+            @else {
+              <span>—</span>
+            }
+
+          </td>
+        </tr>
+      }
+    </table>
+  }
+</div>

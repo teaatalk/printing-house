@@ -1,0 +1,7 @@
+<h2>Prijava</h2>
+<form>
+    <div>Korisnicko ime: <input type="text" [(ngModel)]="username" name="username"></div>
+    <div>Lozinka: <input type="text" [(ngModel)]="password" name="password"></div>
+    <button (click)="login()">Prijavi se</button>
+</form>
+<span>{{message}}</span>

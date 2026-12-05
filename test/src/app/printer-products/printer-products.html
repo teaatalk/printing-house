@@ -1,0 +1,54 @@
+
+<h2>Proizvodi u stampariji</h2>
+<button (click)="addNewProduct()">Dodaj novi proizvod</button>
+
+<table>
+  <thead>
+    <tr>
+      <th>Šifra</th>
+      <th>Naziv</th>
+      <th>Slika</th>
+      <th>Kategorija</th>
+      <th>Osnovna cijena</th>
+      <th>Cijena stampe</th>
+      <th>Količina</th>
+      @if(quantityModeFlag){
+        <th>Akcija</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for(p of products; track p._id){
+      <tr>
+        <td>{{p.code}}</td>
+        <td>{{p.name}}</td>
+        <td>
+            @if(p.pictureURL){ 
+            <img [src]="'http://localhost:4000/uploads/product_pictures/' + p.pictureURL" width="60" height="60" style="object-fit: cover;">
+            }
+        </td>
+        <td>{{p.category}} / {{p.subcategory}}</td>
+        <td>{{p.unitPrice}} din</td>
+        <td>
+            @for(s of p.printServices; track s._id){ 
+            <div>
+                {{s.printType}}: +{{s.additionalUnitPrice}} din
+            </div>
+            }
+        </td>
+        <td>
+          @if(quantityModeFlag) {
+            <input type="text" [(ngModel)]="p.quantity">
+          } @else {
+            {{ p.quantity }}
+          }
+        </td>
+            @if(quantityModeFlag) {
+          <td>
+            <button type="button" (click)="updateQuantity(p)">Ažuriraj</button>
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

@@ -1,0 +1,38 @@
+<button (click)="back()">Nazad</button>
+<h2>Kupovina</h2>
+<div>Naziv: {{proizvod.naziv}}</div>
+<div>Zeljena kolicina: <input type="number" name="kolicina" [(ngModel)]="kolicina"></div>
+<div>
+    Velicina:
+    <select name="velicina" [(ngModel)]="velicina">
+        <option value="s">S</option>
+        <option value="m">M</option>
+        <option value="l">L</option>
+    </select>
+</div>
+<div>
+    <button (click)="kupi()">Kupi</button>
+</div>
+<div>{{poruka}}</div>
+
+<br>
+<div>
+    <table border="1">
+    <tr>
+        <th>Kupac</th>
+        <th>Komentar</th>
+    </tr>
+    @for(k of proizvod.komentari; track k.kupac){
+        @if (k.status == 'odobren'){ 
+        <tr>
+            <td>{{k.kupac}}</td>
+            <td>{{k.tekst}}</td>
+        </tr>
+    }
+    }
+    </table>
+</div>
+<br>
+<div>Komentar: <textarea name="komtxt" [(ngModel)]="komentar.tekst"></textarea><button (click)="komentarisi()">Komentarisi</button></div>
+<div>{{poruka2}}</div>
+

@@ -1,0 +1,45 @@
+<div>
+  <h2>Narudzbine</h2>
+
+  @if(orders.length === 0) {
+    <p>Trenutno nemate nijednu narudžbinu.</p>
+  } @else {
+    <table style="width: 100%; border-collapse: collapse;">
+      <tr style="background-color: #eee;">
+        <th style="padding: 8px; border: 1px solid #ddd;">ID</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Klijent</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Proizvodi</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Status</th>
+        <th style="padding: 8px; border: 1px solid #ddd;">Akcija</th>
+      </tr>
+      @for(order of orders; track order._id) {
+        <tr>
+          <td style="padding: 8px; border: 1px solid #ddd;">#{{ order._id.slice(-6).toUpperCase() }}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{ order.clientName }}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">
+            @for(item of order.items; track item.productName) {
+              <div style="margin-bottom: 6px;">
+                {{ item.productName }} ({{ item.quantity }})
+                <br>
+                <small>
+                  Boja: {{ item.color ? item.color : '/' }} |
+                  Štampa: {{ item.printType ? item.printType : 'Standardna štampa' }}
+                </small>
+              </div>
+            }
+          </td>
+          <td style="padding: 8px; border: 1px solid #ddd;">{{ order.status }}</td>
+          <td style="padding: 8px; border: 1px solid #ddd;">
+            @if(order.clientType !== 'client_p' && canAdvance(order.status)) {
+              <button (click)="advanceStatus(order)">Prebaci u "{{ nextStatus(order.status) }}"</button>
+            } @else if(order.clientType === 'client_p') {
+              <span>/</span>
+            } @else {
+              <span>—</span>
+            }
+          </td>
+        </tr>
+      }
+    </table>
+  }
+</div>

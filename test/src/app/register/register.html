@@ -1,0 +1,51 @@
+<h1>Registracija</h1>
+<form>
+    <div>
+        Tip korisnika:
+        <input type="radio" name="tip" [(ngModel)]="type" value="client_f"> Fizičko lice
+        <input type="radio" name="tip" [(ngModel)]="type" value="client_p"> Pravno lice
+        <input type="radio" name="tip" [(ngModel)]="type" value="printer"> Štampar
+    </div>
+    <div> Korisnicko ime:<input type="text" [(ngModel)]="username" (input)="clearError('username')" name="username">
+        @if(formErrors.username){<span>{{formErrors.username}}</span>}
+    </div>
+    <div> Lozinka:<input type="password" [(ngModel)]="password" name="password" (ngModelChange)="passChange()">
+        @if(formErrors.password){<span>{{formErrors.password}}</span>}
+        @if (passError !== '') {
+        <span style="color: red; font-size: 15px; margin-left: 10px;">{{ passError }}</span>}
+    </div>
+    <div> Ime:<input type="text" [(ngModel)]="firstname" (input)="clearError('firstname')" name="firstname">
+        @if(formErrors.firstname){<span>{{formErrors.firstname}}</span>}
+    </div>
+    <div> Prezime:<input type="text" [(ngModel)]="lastname" (input)="clearError('lastname')" name="lastname">
+        @if(formErrors.lastname){<span>{{formErrors.lastname}}</span>}
+    </div> 
+    <div> Kontakt telefon:<input type="text" [(ngModel)]="phonenumber" (input)="clearError('phonenumber')" name="phonenumber">
+        @if(formErrors.phonenumber){<span>{{formErrors.phonenumber}}</span>}
+    </div> 
+    <div> E-mail adresa:<input type="text" [(ngModel)]="email" (input)="clearError('email')" name="email">
+        @if(formErrors.email){<span>{{formErrors.email}}</span>}
+    </div> 
+    <div> Profilna slika:<input type="file" accept="image/png, image/jpeg, image/gif" id="profilnaSlika" (change)="setProfilePicture($event)"></div>
+    
+    @if(type==='client_p' || type==='printer'){
+        <div>Naziv institucije: <input type="text" [(ngModel)]="instname" (input)="clearError('instname')" name="instname">
+            @if(formErrors.instname){<span>{{formErrors.instname}}</span>}
+        </div>
+        <div>Adresa sjedišta: <input type="text" [(ngModel)]="address" (input)="clearError('address')" name="address">
+            @if(formErrors.address){<span>{{formErrors.address}}</span>}
+        </div>
+        <div>Grad sjedišta: <input type="text" [(ngModel)]="city" (input)="clearError('city')" name="city">
+            @if(formErrors.city){<span>{{formErrors.city}}</span>}
+        </div>
+        <div>Matični broj: <input type="text" inputmode="numeric" [(ngModel)]="instId" (input)="clearError('instId')" name="instId">
+            @if(formErrors.instId){<span>{{formErrors.instId}}</span>}
+        </div> 
+        <div>PIB: <input type="text" inputmode="numeric" [(ngModel)]="taxId" (input)="clearError('taxId')" name="taxId">
+            @if(formErrors.taxId){<span>{{formErrors.taxId}}</span>}
+        </div>
+    }
+
+    <button type="button" (click)="register()">Registruj se</button>
+</form>
+<span>{{message}}</span>

@@ -1,0 +1,41 @@
+body {
+  margin: 0;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+.main-header {
+  background-color: #b87ad4;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+.main-header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* Srednji deo koji se širi i drži router-outlet */
+.content-container {
+  flex: 1;
+  padding: 20px;
+}
+
+.main-footer {
+  background-color: #f1f1f1;
+  color: #333;
+  text-align: center;
+  padding: 10px;
+  border-top: 1px solid #ccc;
+}
+
+.main-footer p {
+  margin: 0;
+}

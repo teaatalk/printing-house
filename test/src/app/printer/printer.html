@@ -1,0 +1,27 @@
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<nav>
+    <a routerLink="profile-edit" routerLinkActive="active" class="tab-btn">Izmijeni profil</a> |
+    <a routerLink="products" routerLinkActive="active" class="tab-btn">Proizvodi i usluge</a> |
+    <a routerLink="update-quantity" routerLinkActive="active" class="tab-btn">Promijeni kolicinu</a> |
+    <a routerLink="orders" routerLinkActive="active" class="tab-btn">Narudzbine</a> |
+    <a routerLink="bids" routerLinkActive="active" class="tab-btn">Licitacije</a>
+    <button (click)="logout()">Odjavi se</button>
+</nav>
+
+<div style="display: flex; align-items: center; gap: 15px;">
+    <div style="text-align: right;">
+      <p style="margin: 0;">{{user.firstname}} {{user.lastname}}</p>
+      <p style="margin: 0; font-size: 12px;">{{user.institutionname}}</p>
+    </div>
+    
+    @if(user.profilepicture) {
+      <img [src]="'http://localhost:4000/uploads/profile_pictures/' + user.profilepicture" width="50" height="50">
+    }
+
+  </div>
+
+</div>
+
+<hr>
+
+<router-outlet></router-outlet>

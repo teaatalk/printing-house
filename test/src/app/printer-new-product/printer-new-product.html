@@ -1,0 +1,141 @@
+<div>
+  <h2>Dodaj novi proizvod</h2>
+
+  <form>
+
+    <div>
+      <label>Šifra proizvoda:</label>
+      <input type="text" [value]="product.code" name="code" disabled>
+        @if(formErrors.code){<span>{{formErrors.code}}</span>}
+    </div>
+
+    <div>
+      <label>Naziv proizvoda:</label>
+      <input type="text" [(ngModel)]="product.name" name="name" (input)="clearFormError('name')" placeholder="npr. A3 poster">
+      @if(formErrors.name){<span>{{formErrors.name}}</span>}
+    </div>
+
+    <div>
+      <label>Opis:</label>
+      <textarea [(ngModel)]="product.description" name="description" (input)="clearFormError('description')"></textarea>
+      @if(formErrors.description){<span>{{formErrors.description}}</span>}
+    </div>
+
+    <div>
+      <label>Kategorija:</label>
+      <select [(ngModel)]="product.category" name="category" (change)="onCategoryChange(); clearFormError('category')">
+        <option value="">-- Izaberite kategoriju --</option>
+        @for(cat of categories; track cat._id){
+          <option [value]="cat.tittle">{{cat.tittle}}</option>
+        }
+      </select>
+      @if(formErrors.category){<span class="error">{{formErrors.category}}</span>}
+    </div>
+
+    <div>
+      <label>Potkategorija:</label>
+      <select [(ngModel)]="product.subcategory" name="subcategory" (change)="clearFormError('subcategory')" [disabled]="!subcategories.length">
+        <option value="">-- Izaberite potkategoriju --</option>
+        @for(sub of subcategories; track sub){
+          <option [value]="sub">{{sub}}</option>
+        }
+      </select>
+      @if(formErrors.subcategory){<span class="error">{{formErrors.subcategory}}</span>}
+    </div>
+
+    <div>
+      <label>Osnovna cijena (RSD):</label>
+      <input type="text" [(ngModel)]="unitPrice" name="unitPrice" (input)="clearFormError('unitPrice')">
+      @if(formErrors.unitPrice){<span class="error">{{formErrors.unitPrice}}</span>}
+    </div>
+
+    <div>
+      <label>Količina na stanju:</label>
+      <input type="text" [(ngModel)]="quantity" name="quantity" (input)="clearFormError('quantity')" >
+      @if(formErrors.quantity){<span class="error">{{formErrors.quantity}}</span>}
+    </div>
+
+    <div>
+      <label>Dostupne boje (odvojene zarezom):</label>
+      <input type="text" [(ngModel)]="colors" name="colors" (input)="clearFormError('colors')" placeholder="Bijela, Crna, Siva">
+      @if(formErrors.colors){<span class="error">{{formErrors.colors}}</span>}
+    </div>
+
+    <div>
+      <label>Slika proizvoda:</label>
+      <input type="file" (change)="onFileSelected($event)" accept="image/*">
+      @if(formErrors.picture){<span class="error">{{formErrors.picture}}</span>}
+      @if(productPicturePreview){
+        <br>
+        <img [src]="productPicturePreview" width="150" height="150">
+      }
+    </div>
+
+
+    <h3>Usluge štampe za proizvod</h3>
+
+    <div>
+      <h4>Dodaj novu uslugu:</h4>
+      <div>
+        <label>Sifra stampe:</label>
+        <input type="text" [value]="newService.serviceId" name="serviceId" disabled>
+        @if(serviceErrors.serviceId){<span>{{serviceErrors.serviceId}}</span>}
+      </div>
+      <div> 
+        <label>Naziv tehnike stampe:</label>
+        <input type="text" [(ngModel)]="newService.printType" name="newPrintType" (input)="clearFormError('printType')">
+        @if(serviceErrors.printType){<span>{{serviceErrors.printType}}</span>}
+    </div>
+
+      <div>
+        <label>Cijena stampe (RSD):</label>
+        <input type="text" [(ngModel)]="serviceAddPrice" name="serviceAddPrice" (input)="clearServiceError('price')">
+        @if(serviceErrors.price){<span>{{serviceErrors.price}}</span>}
+     </div>
+     <div> 
+        <label>Sirina i visina stampe:</label>
+        <input type="text" [(ngModel)]="serviceMaxWidth" name="serviceMaxWidth" (input)="clearServiceError('width')"placeholder="mm">
+        @if(serviceErrors.width){<span>{{serviceErrors.width}}</span>}
+        <input type="text" [(ngModel)]="serviceMaxHeight" name="serviceMaxHeight" (input)="clearServiceError('height')"placeholder="mm">
+        @if(serviceErrors.height){<span>{{serviceErrors.height}}</span>}
+      </div>
+      <button type="button" (click)="addService()"> Dodaj uslugu</button>
+    </div>
+
+    @if(formErrors.printServices){
+      <p style="color: red; font-weight: bold;">{{formErrors.printServices}}</p>
+    }
+
+
+    
+    @if(product.printServices.length > 0){
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tip štampe</th>
+            <th>Dodatna cena</th>
+            <th>Max dimenzije (mm)</th>
+            <th>Akcija</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(s of product.printServices; track s.serviceId; let i = $index){
+            <tr>
+              <td>{{s.serviceId}}</td>
+              <td>{{s.printType}}</td>
+              <td>+{{s.additionalUnitPrice}} din</td>
+              <td>{{s.maxWidthMm}} x {{s.maxHeightMm}}</td>
+              <td>
+                <button type="button" (click)="removeService(i)">Ukloni</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+
+    <br><br>
+    <button type="button" (click)="addNewProduct()" >Dodaj Proizvod</button>
+  </form>
+</div>

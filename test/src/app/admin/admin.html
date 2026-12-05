@@ -1,0 +1,21 @@
+<div style="display: flex; justify-content: space-between; align-items: center;">
+  <nav>
+    <a routerLink="requests" routerLinkActive="active" class="tab-btn">Zahtevi za odobrenje</a> |
+    <a routerLink="users" routerLinkActive="active" class="tab-btn">Svi korisnici</a> |
+    <a routerLink="categories" routerLinkActive="active" class="tab-btn">Kategorije proizvoda</a>
+    <button (click)="logout()">Odjavi se</button>
+  </nav>
+
+  <div style="display: flex; align-items: center; gap: 15px;">
+    <div style="text-align: right;">
+      <p style="margin: 0;">{{user.firstname}} {{user.lastname}}</p>
+    </div>
+    @if(user.profilepicture) {
+      <img [src]="'http://localhost:4000/uploads/profile_pictures/' + user.profilepicture" width="50" height="50">
+    }
+  </div>
+</div>
+
+<hr>
+
+<router-outlet></router-outlet>

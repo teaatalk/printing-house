@@ -1,0 +1,44 @@
+<p>prodavac works!</p>
+<button (click)="logout()">Odjavi se</button>
+<hr>
+<h2>Komentari za obradu</h2>
+@for (p of proizvodi; track p.id){
+    <br>
+PRoizvod: {{p.naziv}}
+
+    <table border="1">
+        <tr>
+        <th>Ime i prezime</th>
+        <th>Komentar</th>
+        </tr>
+        @for(k of p.komentari; track k.tekst){ 
+        <tr>
+            @for(kor of korisnici; track kor.kor_ime){ 
+                @if(kor.kor_ime==k.kupac){
+                    <td>{{kor.ime}} {{kor.prezime}}</td>
+                    
+                }
+            }
+            
+            <td [ngStyle]="!kupio(k, p) ? {'color': 'orange'} : {}">{{k.tekst}}</td>
+
+            @if (!kupio(k, p)) {
+            <td><button>Odbaci</button></td>
+            }
+
+        </tr>
+    }
+    </table>
+
+}
+<hr>
+ <h3>Dodaj novi proizvod</h3>
+ <div>
+    Naziv: <input type="text" name="nz" [(ngModel)]="novi.naziv">
+ </div>
+ <div>
+    Opis: <input type="text" name="op" [(ngModel)]="novi.opis">
+ </div>
+ <div>
+    <button (click)="dodaj()">Dodaj</button>
+ </div>

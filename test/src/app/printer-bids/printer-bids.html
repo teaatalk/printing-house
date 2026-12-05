@@ -1,0 +1,46 @@
+<div>
+  <h2>Aktivne licitacije</h2>
+  @if(procurements.length === 0) {
+    <p>Trenutno nema aktivnih javnih nabavki.</p>
+  } @else {
+    @for(proc of procurements; track proc._id) {
+      <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+        <h3>Nabavka #{{ proc._id.slice(-6).toUpperCase() }}</h3>
+        <p>Raspisana: {{ proc.createdAt | date:'short' }}</p>
+        <p>Rok za ponude: {{ proc.expiresAt | date:'short' }}</p>
+
+        <table style="width: 100%; border-collapse: collapse;">
+          <tr style="background-color: #eee;">
+            <th style="padding: 8px; border: 1px solid #ddd;">Traženo</th>
+            <th style="padding: 8px; border: 1px solid #ddd;">Kategorija</th>
+            <th style="padding: 8px; border: 1px solid #ddd;">Vaš proizvod</th>
+            <th style="padding: 8px; border: 1px solid #ddd;">Cijena (RSD)</th>
+            <th style="padding: 8px; border: 1px solid #ddd;">Dostupno na stanju</th>
+          </tr>
+          @for(item of proc.items; track item.productName; let i = $index) {
+            <tr>
+              <td style="padding: 8px; border: 1px solid #ddd;">{{ item.productName }} ({{ item.quantity }} kom)</td>
+              <td style="padding: 8px; border: 1px solid #ddd;">{{ item.category }}</td>
+              <td style="padding: 8px; border: 1px solid #ddd;">
+                <select (change)="onProductSelected(proc._id, i, $any($event.target).value)">
+                  <option value="">-- izaberite --</option>
+                  @for(p of matchingProducts(item.productName); track p._id) {
+                    <option [value]="p._id">{{ p.name }} ({{ p.quantity }} na stanju)</option>
+                  }
+                </select>
+              </td>
+              <td style="padding: 8px; border: 1px solid #ddd;">
+                <input type="number" [(ngModel)]="bidDrafts[proc._id][i].unitPrice">
+              </td>
+              <td style="padding: 8px; border: 1px solid #ddd;">
+                {{ bidDrafts[proc._id][i].availableQuantity ?? '-' }}
+              </td>
+            </tr>
+          }
+        </table>
+
+        <button (click)="submitBid(proc)" style="margin-top: 10px;">Pošalji ponudu</button>
+      </div>
+    }
+  }
+</div>

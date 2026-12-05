@@ -1,0 +1,68 @@
+<div>
+  <h2>Trenutna elektronska korpa</h2>
+
+  @if(groupedOrders.length === 0) {
+    <p>Vaša korpa je trenutno prazna.</p>
+  } @else {
+    
+    @if(clientType === 'client_p') {
+      <div style="background-color: #e3f2fd; padding: 10px; margin-bottom: 15px; border-left: 5px solid #2196F3;">
+        Klikom na "Potvrdi" se otvara javna nabavka. 
+      </div>
+    }
+
+    @for(order of groupedOrders; track order.printerUsername) {
+      <div style="background-color: #f9f9f9; border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+        
+        <h3 style="margin-top: 0; color: #333;">
+          Štamparija: {{ order.printerName }} <span style="font-size: 0.8em; color: #666;">({{ order.printerCity }})</span>
+        </h3>
+
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px; background-color: white;">
+          <tr style="background-color: #eee;">
+            <th style="padding: 10px; border: 1px solid #ddd; text-align: center;">Naziv proizvoda</th>
+            @if(clientType=='client_f'){ 
+            <th style="padding: 10px; border: 1px solid #ddd; text-align: center;">Boja</th>
+            <th style="padding: 10px; border: 1px solid #ddd; text-align: center;">Tip štampe</th>}
+            <th style="padding: 10px; border: 1px solid #ddd; text-align: center;">Količina</th>
+            <th style="padding: 10px; border: 1px solid #ddd; text-align: center;">Cena stavke</th>
+          </tr>
+          
+          @for(item of order.items; track item.productId) {
+            <tr>
+              <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">
+                {{ item.productName }}
+                @if(item.printText) {
+                  <br><small style="color: #666;">Tekst: "{{ item.printText }}"</small>
+                }
+              </td>
+               @if(clientType=='client_f'){ 
+              <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">{{ item.color }}</td>
+                <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">{{ item.printType }}</td>
+                }
+              <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">{{ item.quantity }}</td>
+              <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">{{ item.lineTotal }} RSD</td>
+            </tr>
+          }
+        </table>
+
+        @if(clientType !== 'client_p') {
+          <div style="text-align: right; font-size: 1.1em;">
+            <strong>Ukupno za ovu štampariju: {{ order.totalAmount }} RSD</strong>
+          </div>
+        }
+      </div>
+    }
+
+    <hr style="margin: 20px 0;">
+    <div style="display: flex; justify-content: center; gap: 20px;">
+      <button (click)="isprazniKorpu()" style=" flex: 1; max-width: 250px; padding: 10px 20px; font-weight: bold; background-color: #e2421e; color: white; border: none; cursor: pointer;">
+        Isprazni korpu
+      </button>
+      
+      <button (click)="potvrdiNarudzbinu()" style="flex: 1; max-width: 250px; padding: 10px 20px; font-weight: bold; background-color: #4CAF50; color: white; border: none; cursor: pointer;">
+        Potvrdi narudzbinu
+      </button>
+    </div>
+  }
+</div>
